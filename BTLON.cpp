@@ -6,10 +6,10 @@
 using namespace std;
 
 // =========================================================
-// 1. TÍNH K? TH?A (Inheritance) & ÐÓNG GÓI (Encapsulation)
+// 1. TINH KE THUA (Inheritance) & DONG GOI (Encapsulation)
 // =========================================================
 
-// L?p cõ s? tr?u tý?ng
+// Lop co so truu tuong
 class BaseEntity {
 protected:
     string id;
@@ -18,18 +18,18 @@ protected:
 public:
     virtual ~BaseEntity() {}
 
-    // Getter/Setter (Tính ðóng gói)
+    // Getter/Setter (Tinh dong goi)
     string getId() const { return id; }
     void setId(string val) { id = val; }
     string getName() const { return name; }
     void setName(string val) { name = val; }
 
-    // Phýõng th?c thu?n ?o (Tính ða h?nh)
+    // Phuong thuc thuan ao (Tinh da hinh)
     virtual void inputData() = 0;
     virtual void displayData() const = 0;
 };
 
-// L?p L?p H?c k? th?a t? BaseEntity
+// Lop Lop Hoc ke thua tu BaseEntity
 class LopHoc : public BaseEntity {
 private:
     string chuyenNganh;
@@ -49,7 +49,7 @@ public:
     }
 };
 
-// L?p Sinh Viên k? th?a t? BaseEntity
+// Lop Sinh Vien ke thua tu BaseEntity
 class SinhVien : public BaseEntity {
 private:
     string ngaySinh, email, sdt;
@@ -71,7 +71,7 @@ public:
 };
 
 // =========================================================
-// 2. TÍNH ÐA H?NH (Polymorphism) qua Template Manager
+// 2. TINH DA HINH (Polymorphism) qua Template Manager
 // =========================================================
 
 template <typename T>
@@ -88,7 +88,7 @@ public:
         list.clear();
     }
 
-    // Chuc nang 1: Hien thi (Dung vong lap for truyen thong)
+    // Chuc nang 1: Hien thi
     void display() {
         if (list.empty()) {
             cout << "=> Danh sach dang trong!\n";
@@ -143,7 +143,6 @@ public:
 // 3. MENU HE THONG
 // =========================================================
 
-// Dung Template cho ham subMenu de tuong thich C++98
 template <typename M>
 void subMenu(string title, M& mgr) {
     int choice;
@@ -154,7 +153,12 @@ void subMenu(string title, M& mgr) {
         cout << "3. Xoa\n";
         cout << "4. Cap nhat\n";
         cout << "0. Quay lai Menu chinh\n";
-        cout << "Lua chon: "; cin >> choice;
+        cout << "Lua chon cua ban: "; 
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            choice = -1;
+        }
 
         switch (choice) {
             case 1: mgr.display(); break;
@@ -178,13 +182,22 @@ int main() {
         cout << "2. Quan ly Sinh vien\n";
         cout << "0. Thoat chuong trinh\n";
         cout << "****************************************\n";
-        cout << "Chon chuc nang: "; cin >> mainChoice;
+        cout << "Chon chuc nang: "; 
+        
+        // Kiem tra dau vao de tranh lap vo tan neu nhap chu cai
+        if (!(cin >> mainChoice)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            mainChoice = -1;
+        }
 
         if (mainChoice == 1) {
             subMenu("LOP HOC", classMgr);
         } else if (mainChoice == 2) {
-            subMenu("SINH VIEN", studentMgr);
-        } else if (mainChoice != 0) {
+            subMenu("SINH VIÊN", studentMgr);
+        } else if (mainChoice == 0) {
+            cout << "Tam biet!\n";
+        } else {
             cout << "Lua chon khong hop le!\n";
         }
         
